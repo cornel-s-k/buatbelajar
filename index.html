@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apotek Sehat Selalu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Apotek Sehat Selalu</h1>
+        <nav>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#obat">Daftar Obat</a></li>
+                <li><a href="#keranjang">Keranjang</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="beranda" class="hero">
+        <h2>Selamat Datang di Apotek Sehat Selalu</h2>
+        <p>Kesehatan Anda adalah prioritas kami.</p>
+        <button onclick="scrollToSection('obat')">Lihat Daftar Obat</button>
+    </section>
+
+    <section id="obat" class="content">
+        <h2>Daftar Obat</h2>
+        <div class="filter-container">
+            <input type="text" id="search" placeholder="Cari obat..." onkeyup="searchObat()">
+            <select id="filter" onchange="filterObat()">
+                <option value="semua">Semua Kategori</option>
+                <option value="demam">Demam</option>
+                <option value="antibiotik">Antibiotik</option>
+                <option value="tradisional">Tradisional</option>
+                <option value="vitamin">Vitamin</option>
+            </select>
+        </div>
+
+        <div id="daftar-obat" class="grid">
+            <!-- Obat dimuat oleh JavaScript -->
+        </div>
+    </section>
+
+    <section id="keranjang" class="content">
+        <h2>Keranjang Belanja</h2>
+        <table id="tabel-keranjang">
+            <thead>
+                <tr>
+                    <th>Nama Obat</th>
+                    <th>Harga</th>
+                    <th>Jumlah</th>
+                    <th>Total</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <h3 id="total-harga">Total Harga: Rp 0</h3>
+    </section>
+
+    <section id="tentang" class="content">
+        <h2>Tentang Kami</h2>
+        <p>
+            Apotek Sehat Selalu berdiri sejak 2005 dan telah melayani ribuan pelanggan 
+            dengan menyediakan obat-obatan berkualitas, vitamin, dan produk kesehatan lainnya.
+        </p>
+    </section>
+
+    <section id="kontak" class="content">
+        <h2>Kontak Kami</h2>
+        <form onsubmit="kirimPesan(event)">
+            <label>Nama</label>
+            <input type="text" id="nama" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Pesan</label>
+            <textarea id="pesan" required></textarea>
+
+            <button type="submit">Kirim</button>
+        </form>
+        <p id="status"></p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Apotek Sehat Selalu | Semua hak dilindungi</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
